@@ -1,0 +1,284 @@
+/* --- СКИДАННЯ ТА БАЗА --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Найважливіший рядок: рамки та відступи не збільшують ширину блоків */
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* Жорстко забороняємо вилазити за ширину */
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f0f0f0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* --- HEADER --- */
+header {
+    background: #fff;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-box {
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    width: 250px;
+    background: #fff;
+    border-radius: 20px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    color: #555;
+    background: transparent;
+    font-size: 14px;
+}
+
+.search-icon-img {
+    height: 18px;
+    width: auto;
+    opacity: 0.6;
+    cursor: pointer;
+    margin-left: 5px;
+    mix-blend-mode: multiply;
+}
+.search-icon-img:hover { opacity: 1; }
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    background-image: url('images/bg.png'); 
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    
+    color: white;
+    text-align: center;
+    position: relative;
+    
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    padding: 40px 0;
+    width: 100%;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    word-wrap: break-word; /* Щоб довгі слова переносились */
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.freepik-link {
+    margin-top: 25px;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* --- CARDS --- */
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.card {
+    background: white;
+    color: #333;
+    /* ТУТ БУЛА ПОМИЛКА РАНІШЕ */
+    width: 300px; /* Базова ширина для ПК */
+    max-width: 100%; /* Гарантія, що картка не буде ширша за екран */
+    
+    padding: 25px 20px;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.icon-box img { 
+    height: 55px; 
+    width: auto; 
+    margin-bottom: 15px; 
+    display: block; 
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    font-style: italic;
+    flex-grow: 1; 
+}
+
+.btn {
+    margin-top: auto; 
+    display: inline-block;
+    background-color: #e91e63;
+    color: white;
+    text-decoration: none;
+    padding: 8px 25px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background-color: #c2185b;
+    transform: translateY(-2px);
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 20px 0;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-content .logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: #fff;
+    opacity: 0.8;
+    min-width: 100px;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    flex-grow: 1;
+    padding: 0 20px;
+}
+
+.footer-nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+    color: #e91e63;
+    text-decoration: underline;
+}
+
+.footer-burger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- MOBILE VERSION FIX --- */
+@media (max-width: 768px) {
+    /* 1. Глобальний фікс контейнерів */
+    .container {
+        padding: 0 15px; /* Менші відступи збоку */
+    }
+
+    /* 2. Шапка в стовпчик і по центру */
+    .header-content {
+        flex-direction: column !important;
+        gap: 15px;
+        align-items: center !important;
+    }
+
+    .search-box {
+        width: 100%; /* Розтягуємо */
+        max-width: 100%; /* Але не вилазимо */
+    }
+
+    /* 3. Картки: РОБИМО ЇХ ГНУЧКИМИ */
+    .cards-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .card {
+        width: 100%; /* Займай всю доступну ширину */
+        max-width: 340px; /* Але не більше 340px (щоб не були гігантськими на планшетах) */
+        margin: 0 auto; /* Центруємо */
+    }
+
+    /* 4. Підвал */
+    .footer-nav { display: none; }
+    .footer-burger { display: block; color: white; margin-top: 0; }
+    .logo { font-size: 24px; }
+    
+    /* 5. Заголовки */
+    .hero h1 {
+        font-size: 30px; /* Зменшуємо шрифт */
+        padding: 0 10px;
+    }
+}
